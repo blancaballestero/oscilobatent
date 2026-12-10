@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pista avall fins al regal</title>
+<meta name="claude:search" content="Joc d'aniversari de snowboard que comença amb una connexió simulada a una IP i continua baixant una pista passant portes, cadascuna amb un enigma o un minijoc (endevinalles, data, anagrama, llocs visitats, cançó, eslàlom, espelmes, paraula secreta, ulleres entelades i un cadenat). L'altitud baixa a cada porta fins a la base. Estil neu minimalista, blanc, blau marí i vermell de porta d'eslàlom. Al final es revela el regal: una tarda de spa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: còmplice, amb humor de parella. IDEA: baixar una pista amb la taula de snow; cada porta d'eslàlom és un enigma, i a la base hi ha el regal.
+   PICTURE: el perfil de la pista a dalt amb el rider baixant i l'altitud; la porta actual gran al centre; neu caient suau.
+   COLOUR/TYPE: neu #F4F7FA, marí #10243A, vermell porta #D8443A, blau porta #2F6FB0. Fraunces + Inter + Caveat.
+   LAYOUT: una columna estreta, molt d'aire. */
+:root{color-scheme:light;--bg:#F4F7FA;--ink:#10243A;--soft:#64748B;--line:#DCE3EA;--red:#D8443A;--blue:#2F6FB0;--card:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flakes i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#C9D6E2;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:22px 20px 56px;display:flex;flex-direction:column;gap:20px}
+.slope{display:flex;flex-direction:column;gap:6px}
+.slope svg{width:100%;height:70px;display:block}
+.alt{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.alt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gate{font-size:13px;font-weight:600;color:var(--red)}
+h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.08;margin:2px 0 0;text-wrap:balance}
+.story{font-family:Fraunces,serif;font-weight:500;font-size:19px;line-height:1.5;margin:0}
+.note{font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--blue);margin:0}
+.q{font-weight:600;font-size:17px;margin:0}
+.box{animation:in .45s ease;display:flex;flex-direction:column;gap:16px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt,.btn,.chip,.inp,.rb{font:500 16px Inter,sans-serif;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+.opt,.chip,.btn,.rb{cursor:pointer}
+.opt{text-align:left}.opt:hover,.chip:hover{border-color:var(--blue)}
+.opt.no{opacity:.35;text-decoration:line-through}
+.btn{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;border-radius:999px;padding:8px 16px}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;gap:10px}.inp{flex:1;letter-spacing:.03em}.row .btn{flex:none}
+.step{display:flex;align-items:center;justify-content:center;gap:16px}
+.rb{width:52px;height:52px;border-radius:50%;padding:0;font-size:24px}
+.big{font-family:Fraunces,serif;font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.blanks{font-family:Fraunces,serif;font-size:24px;letter-spacing:.25em;text-align:center;color:var(--soft)}
+.game{position:relative;height:340px;border-radius:16px;overflow:hidden;background:#fff;border:1.5px solid var(--line);touch-action:none}
+.game canvas{position:absolute;inset:0;width:100%;height:100%}
+.fogbox{position:relative;height:200px;border-radius:100px;overflow:hidden;background:var(--blue);touch-action:none;border:6px solid var(--ink)}
+.under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px 36px;color:#fff;font-family:Caveat,cursive;font-size:25px;line-height:1.2}
+.fogbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.msg{min-height:22px;font-size:14px;color:var(--soft);text-align:center;margin:0}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.end{text-align:center;align-items:center}
+.end h1{font-size:clamp(40px,11vw,56px)}
+.end .note{color:var(--red);font-size:28px}
+</style>
+<div class="flakes" id="fl" aria-hidden="true"></div>
+<main class="wrap">
+<div class="slope" aria-hidden="true">
+<svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 6 C 90 10, 140 30, 200 38 S 330 62, 400 66" fill="none" stroke="#C9D6E2" stroke-width="3" stroke-linecap="round"/><circle id="sk" r="7" fill="#D8443A" cx="4" cy="6"/></svg>
+</div>
+<div class="alt"><span>Altitud <b id="alt">2.640 m</b></span><span id="lbl">Cim</span></div>
+<div id="stage"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</main>
+<script>
+{
+const fl=document.getElementById('fl');fl.innerHTML=Array.from({length:28},()=>`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*15}s;opacity:${.4+Math.random()*.6};transform:scale(${.5+Math.random()})"></i>`).join('');
+const stage=document.getElementById('stage'),msg=document.getElementById('msg');
+const fire=()=>{const f=document.getElementById('f');if(f&&f.onsubmit)f.onsubmit({preventDefault(){}})};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#f button')){e.preventDefault();fire()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#f input')){e.preventDefault();fire()}});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+let i=0,raf=0,tm=0;
+const shake=()=>{const b=stage.firstElementChild;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+const next=t=>{cancelAnimationFrame(raf);clearInterval(tm);clearTimeout(tm);i++;msg.textContent=t||'';render()};
+const head=(g,title,story)=>`<div><div class="gate">${g.startsWith('Porta')?'Porta '+(i-1):g}</div><h1>${title}</h1></div>${story?`<p class="story">${story}</p>`:''}`;
+function choice(g,title,story,q,opts,ok,good,bad){return()=>{
+ stage.innerHTML=`<div class="box">${head(g,title,story)}<p class="q">${q}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div>`;
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.dataset.k===ok)next(good);else{b.classList.add('no');msg.textContent=bad;shake()}});
+}}
+
+function boot(){
+ const lines=['> ping 12.12.20.05','Resposta de 12.12.20.05: temps=21 anys','Resposta de 12.12.20.05: estat=aniversari','> connect --usuari=protagonista','Connexió establerta. Carregant el teu regal…'];
+ stage.innerHTML=`<div class="box"><div style="background:#10243A;color:#CFE3F5;border-radius:16px;padding:18px 16px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:210px" id="term"></div><button class="btn" id="go" hidden>Entrar</button></div>`;
+ const t=document.getElementById('term');let k=0;
+ const add=()=>{if(k<lines.length){const d=document.createElement('div');d.textContent=lines[k];if(lines[k].startsWith('>'))d.style.color='#7FD1FF';t.appendChild(d);k++;tm=setTimeout(add,650)}else document.getElementById('go').hidden=false};
+ add();
+ document.getElementById('go').onclick=()=>next();
+}
+function intro(){
+ stage.innerHTML=`<div class="box">${head('Telecadira','Pista avall fins al teu regal','El teu regal t’espera a peu de pista. Per arribar-hi hauràs de baixar i passar totes les portes. Si en saltes una, et toca tornar-hi.')}<p class="note">Casc posat i fixacions tancades? Doncs som-hi.</p><button class="btn" id="go">Baixar del telecadira</button></div>`;
+ document.getElementById('go').onclick=()=>next();
+}
+const g1=choice('Porta 1','Un mal començament','Hi vam entrar per sortir-ne enginyers. En vam sortir sense títol… però amb alguna cosa molt millor.','Què era?',['Un curset d’esquí','Enginyeria Informàtica','Un Erasmus a Bèlgica','Una festa major'],1,'Porta superada.','Fora de pista. Torna a mirar-ho.');
+function g2(){
+ stage.innerHTML=`<div class="box">${head('Porta 2','El forfait','Si el nostre primer dia junts fos un forfait, quin número hi hauria imprès?')}<p class="q">Format: DDMMAAAA</p>
+ <form class="row" id="f" autocomplete="off"><label for="d" style="position:absolute;left:-9999px">Número del forfait</label><input class="inp" id="d" inputmode="numeric" placeholder="········"><button class="btn">Validar</button></form></div>`;
+ document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('d').value.replace(/\D/g,'');if(v==='05122025'||v==='5122025')next('Bip. Forfait vàlid.');else{msg.textContent='Bip bip. Forfait caducat. Era un desembre…';shake()}};
+}
+function g3(){
+ const ok=['ciberseguretat','ciberseguridad','ciber seguretat','ciber seguridad','ciberseguretat i dam','cybersecurity'];let fails=0;
+ const hints=['Té 14 lletres i va de protegir coses que no es veuen.','Comença per CIBER i acaba per TAT.'];
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Porta','Paraules llargues','La uni no va ser per a nosaltres. Però en vam sortir amb una sigla curta per a mi (D-A-M) i una paraula molt llarga per a tu. Algú l\u2019ha deixada caure a la neu i s\u2019ha desordenat:')}
+  <div class="blanks" style="letter-spacing:.18em">R E T A G U C I S E B E T R</div>
+  ${hints.slice(0,fails).map(h=>`<p class="note">${h}</p>`).join('')}
+  <p class="q">Què estudies tu, ara?</p>
+  <form class="row" id="f" autocomplete="off"><label for="a" style="position:absolute;left:-9999px">Resposta</label><input class="inp" id="a" placeholder="Ordena les lletres" autocapitalize="none"><button class="btn">Ok</button></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=norm(document.getElementById('a').value);if(!g)return;
+   if(ok.includes(g))next('Un hacker i una developer. Combinació perillosa.');else{fails=Math.min(fails+1,hints.length);msg.textContent='Error 403: resposta prohibida. Té una pista.';draw();shake()}}};
+ draw();
+}
+function g4(){
+ const p=[['Andorra',1],['Bèlgica',1],['Suïssa',0],['La platja',1],['Noruega',0],['Festes majors',1],['Àustria',0],['Excursions',1],['Holanda',0]];
+ const sel=new Set();
+ stage.innerHTML=`<div class="box">${head('Porta 4','La motxilla','La nostra motxilla té més segells que un passaport. Però compte: hi ha llocs que encara són a la llista de pendents.')}<p class="q">Marca on ja hem estat junts.</p>
+ <div class="chips">${p.map((x,k)=>`<button class="chip" data-k="${k}" aria-pressed="false">${x[0]}</button>`).join('')}</div><button class="btn" id="ok">Segellar</button></div>`;
+ stage.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(k))});
+ document.getElementById('ok').onclick=()=>{if(p.every((x,k)=>!!x[1]===sel.has(k)))next('Motxilla plena de records.');else{const miss=p.filter((x,k)=>x[1]&&!sel.has(k)).length,ext=[...sel].filter(k=>!p[k][1]).length;msg.textContent=ext?'Aquí encara no hi hem anat… de moment.':`Te’n falta${miss>1?'n':''} ${miss}.`;shake()}};
+}
+function g5(){
+ stage.innerHTML=`<div class="box">${head('Porta 5','Eslàlom','Ara toca baixar de veritat amb la taula. Passa 12 portes seguides pel mig de les banderes.')}
+ <div class="game" id="gm"><canvas id="cv" aria-label="Joc d'eslàlom amb snowboard: mou el dit a esquerra i dreta"></canvas></div>
+ <p class="q" style="text-align:center;font-weight:500;color:var(--soft)">Mou el dit (o les fletxes) a esquerra i dreta.</p><button class="btn" id="st">Sortida</button></div>`;
+ const gm=document.getElementById('gm'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1;
+ const W=gm.clientWidth,H=gm.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+ let x=W/2,tx=W/2,gates=[],passed=0,run=false,trail=[];
+ const GAP=Math.max(86,W*.24),SY=80;
+ const spawn=y=>gates.push({y,c:(gates.length%2)?'#2F6FB0':'#D8443A',cx:GAP/2+20+Math.random()*(W-GAP-40)});
+ const reset=()=>{gates=[];for(let k=0;k<3;k++)spawn(H+60+k*150);passed=0};
+ const draw=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#E3EAF1';ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,k)=>k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+  gates.forEach(g=>{[g.cx-GAP/2,g.cx+GAP/2].forEach(px=>{ctx.fillStyle=g.c;ctx.fillRect(px-3,g.y-26,6,30);ctx.beginPath();ctx.moveTo(px,g.y-26);ctx.lineTo(px+(px<g.cx?-16:16),g.y-19);ctx.lineTo(px,g.y-12);ctx.fill()})});
+  ctx.fillStyle='#10243A';ctx.beginPath();ctx.arc(x,SY-10,7,0,7);ctx.fill();ctx.fillRect(x-4,SY-4,8,12);ctx.fillStyle='#D8443A';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-15,SY+8,30,6,3):ctx.rect(x-15,SY+8,30,6);ctx.fill();
+  ctx.fillStyle='#10243A';ctx.font='600 14px Inter,sans-serif';ctx.fillText(`Portes: ${passed}/12`,12,H-14)};
+ const loop=()=>{x+=(tx-x)*.18;trail.push({x,y:SY+12});trail=trail.map(p=>({x:p.x,y:p.y-2.6})).filter(p=>p.y>-5);
+  gates.forEach(g=>{const before=g.y;g.y-=2.6+passed*.15;if(before>=SY&&g.y<SY){if(Math.abs(x-g.cx)<GAP/2-6){passed++;msg.textContent=passed<12?'Bona!':''}else{msg.textContent='Porta saltada! Tornem a començar.';reset();trail=[]}}});
+  gates=gates.filter(g=>g.y>-40);while(gates.length<3)spawn(Math.max(H+40,(gates.at(-1)?.y||H)+150));
+  draw();if(passed>=12){run=false;setTimeout(()=>next('Baixada neta. Quin estil sobre la taula.'),400);return}raf=requestAnimationFrame(loop)};
+ const pos=e=>{const r=cv.getBoundingClientRect();tx=Math.min(W-12,Math.max(12,e.clientX-r.left))};
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pos(e)};cv.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')pos(e)};
+ document.onkeydown=e=>{if(!run)return;if(e.key==='ArrowLeft')tx=Math.max(12,tx-40);if(e.key==='ArrowRight')tx=Math.min(W-12,tx+40)};
+ reset();draw();
+ document.getElementById('st').onclick=e=>{if(run)return;run=true;reset();trail=[];msg.textContent='';e.target.textContent='Endavant!';loop()};
+}
+function g6(){
+ const N=7;let lit=Array(N).fill(true);
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Porta','Bufa','Avui fas 21 anys, i a peu de pista t\u2019espera un pastís. N\u2019hi hem posat 7 perquè les 21 no hi cabien. El problema és el vent d\u2019Andorra: les espelmes es tornen a encendre soles.')}
+  <p class="q">Apaga-les totes alhora tocant cada flama.</p>
+  <div style="display:flex;justify-content:center;gap:6px;align-items:flex-end;padding:10px 0 0">${lit.map((l,k)=>`<button data-k="${k}" aria-label="Espelma ${k+1}${l?' encesa':' apagada'}" style="width:40px;height:96px;border:0;background:none;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+   <svg width="18" height="26" viewBox="0 0 18 26" aria-hidden="true" style="opacity:${l?1:0};transition:opacity .2s"><path d="M9 1C5 8 2 12 2 17a7 7 0 0 0 14 0c0-5-3-9-7-16z" fill="#F2A33A"/><path d="M9 11c-2 3-3 5-3 7a3 3 0 0 0 6 0c0-2-1-4-3-7z" fill="#FFE08A"/></svg>
+   <span style="width:12px;height:56px;border-radius:3px;background:${k%2?'#2F6FB0':'#D8443A'}"></span></button>`).join('')}</div>
+  <div style="height:16px;border-radius:8px;background:#F1E4D3;margin-top:-4px"></div></div>`;
+  stage.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{lit[+b.dataset.k]=false;if(lit.every(x=>!x)){clearInterval(tm);next('Desig demanat. No el diguis, que no es compleix.');return}draw()});
+ };
+ draw();
+ tm=setInterval(()=>{const off=lit.map((l,k)=>l?-1:k).filter(k=>k>=0);if(off.length){lit[off[Math.floor(Math.random()*off.length)]]=true;draw()}},1100);
+}
+const gSushi=choice('Porta 7','Avituallament','Al refugi ens pregunten què volem per sopar. Tu i jo ja sabem que la resposta sempre porta pals… i no són de snow.','Què demanem?',['Fondue, que som a la muntanya','Sushi. Molt de sushi.','Una crep de Nutella','Pizza i a dormir'],1,'Sushi. Sempre sushi.','Seguríssim? Jo diria que no…');
+function gBel(){
+ const ok=['belgica','belgium','belgique','belgie','brusselles','bruselas','brussels','bruges','brujas','gant'];let fails=0;
+ const hints=['Hi hem estat junts, i no era ni Andorra ni la platja.','Comença per B.'];
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Porta','Frontera','Patates fregides amb maionesa, gofres a cada cantonada, xocolata a preu d\u2019or i més pluja que neu.')}
+  ${hints.slice(0,fails).map(h=>`<p class="note">${h}</p>`).join('')}<p class="q">On érem?</p>
+  <form class="row" id="f" autocomplete="off"><label for="a" style="position:absolute;left:-9999px">País</label><input class="inp" id="a" placeholder="País o ciutat" autocapitalize="none"><button class="btn">Ok</button></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=norm(document.getElementById('a').value);if(!g)return;
+   if(ok.some(o=>g===o||g.split(' ').includes(o)))next('Encara em sé greu no haver portat més xocolata.');else{fails=Math.min(fails+1,hints.length);msg.textContent='Aquí no hi hem anat… encara.';draw();shake()}}};
+ draw();
+}
+const gWeb=choice('Porta','Tu primer','Pel meu aniversari em vas fer una web amb cinc proves. Jo me\u2019n recordo de totes. I tu?','Quina d\u2019aquestes NO hi era?',['Fer un pícnic','Escriure postals','Un karaoke amb els ulls tapats','Endevinar el preu d\u2019una cosa'],2,'Exacte. (El karaoke el guardem per a l\u2019any que ve.)','Aquesta sí que hi era! Qui la va programar, eh?');
+function gSong(){
+ const ok=['pa amb oli i sal','pa amb oli','pa amboli i sal','pa amb oli y sal','pan con aceite y sal','pa amb oli sal'];let fails=0;
+ const hints=['Té gust d\u2019esmorzar.','Són tres ingredients, i un d\u2019ells és el pa.','Pa amb ___ i ___'];
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Porta','Banda sonora','Tenim un ritual que no falla mai. Vagis on vagis, pugem al cotxe, cordem cinturons i, abans de la primera corba, ja sona la mateixa cançó de sempre.')}
+  ${hints.slice(0,fails).map(h=>`<p class="note">${h}</p>`).join('')}<p class="q">Quina cançó és?</p>
+  <form class="row" id="f" autocomplete="off"><label for="a" style="position:absolute;left:-9999px">Cançó</label><input class="inp" id="a" placeholder="Títol de la cançó" autocapitalize="none"><button class="btn">Play</button></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=norm(document.getElementById('a').value);if(!g)return;
+   if(ok.includes(g))next('♪ I ara ja la tens al cap tot el dia.');else{fails=Math.min(fails+1,hints.length);msg.textContent='Aquesta no sona mai al nostre cotxe. Té una pista.';draw();shake()}}};
+ draw();
+}
+function g7(){
+ const ok=['oscilobatent','oscilo batent','oscillobatent','oscillo batent'];let fails=0;
+ const hints=['Pensa en finestres.','Comença per O i acaba per T.','Hi ha una B cap al mig.','Comença per OSCIL…'];
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Porta 8','El vigilant','A la porta hi ha un vigilant que no deixa passar ningú. No et diu res clar, només murmura:')}
+  <p class="note">"Hi ha coses que s\u2019obren de costat. N\u2019hi ha que s\u2019obren per dalt. I n\u2019hi ha que fan les dues coses… Per a la resta del món és només una paraula avorrida. Per a nosaltres, no."</p><p class="q">Quina és la contrasenya?</p>
+  ${hints.slice(0,fails).map(h=>`<p class="q" style="font-weight:500;color:var(--soft)">${h}</p>`).join('')}
+  <form class="row" id="f" autocomplete="off"><label for="a" style="position:absolute;left:-9999px">Paraula secreta</label><input class="inp" id="a" placeholder="Quina paraula és?" autocapitalize="none"><button class="btn">Dir-la</button></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=norm(document.getElementById('a').value);if(!g)return;
+   if(ok.includes(g))next('El vigilant somriu i s\u2019aparta.');else{fails=Math.min(fails+1,hints.length);msg.textContent=fails<hints.length?'El vigilant fa que no amb el cap… però deixa anar una pista.':'Última pista. Ara ja no tens excusa.';draw();shake()}}};
+ draw();
+}
+function g8(){
+ stage.innerHTML=`<div class="box">${head('Porta 9','Ulleres entelades','Quin fred. Les ulleres s’han entelat i no veus la pista.')}
+ <div class="fogbox" id="box"><div class="under">On anem hi haurà vapor…<br>però no serà una cuina.</div><canvas id="cv" aria-label="Ulleres entelades: frega per netejar-les"></canvas></div>
+ <p class="q" style="text-align:center;font-weight:500;color:var(--soft)">Frega les ulleres amb el dit.</p><button class="btn" id="go" hidden>Ja hi veig</button></div>`;
+ const box=document.getElementById('box'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),go=document.getElementById('go');
+ const W=box.clientWidth,H=box.clientHeight;cv.width=W;cv.height=H;
+ ctx.fillStyle='#E6EEF3';ctx.fillRect(0,0,W,H);
+ for(let k=0;k<220;k++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.7})`;ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,Math.random()*3+.5,0,7);ctx.fill()}
+ let down=false,c=0;
+ const check=()=>{const d=ctx.getImageData(0,0,W,H).data;let a=0,t=0;for(let k=3;k<d.length;k+=64){t++;if(d[k]<40)a++}if(a/t>.5&&go.hidden){go.hidden=false;msg.textContent='Ara sí.'}};
+ const rub=e=>{if(!down)return;const r=cv.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,26,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';if(++c%12===0)check()};
+ cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);rub(e)};cv.onpointermove=rub;cv.onpointerup=()=>{down=false;check()};
+ go.onclick=()=>next();
+}
+function g9(){
+ const d=[0,0];
+ stage.innerHTML=`<div class="box">${head('Porta 10','La taquilla','Al peu de pista hi ha una taquilla amb cadenat. Al costat, una nota escrita a mà:')}<p class="note">Ni 36 ni 40: just al mig. Així estarà l’aigua.</p>
+ <div class="step">${[0,1].map(k=>`<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><button class="rb" data-k="${k}" data-d="1" aria-label="Puja la xifra ${k+1}">+</button><div class="big" id="d${k}">0</div><button class="rb" data-k="${k}" data-d="-1" aria-label="Baixa la xifra ${k+1}">−</button></div>`).join('')}</div>
+ <button class="btn" id="ok">Obrir</button></div>`;
+ stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;d[k]=(d[k]+ +b.dataset.d+10)%10;document.getElementById('d'+k).textContent=d[k]});
+ document.getElementById('ok').onclick=()=>{if(d.join('')==='38')next('Clic. Dins hi ha un albornoz…');else{msg.textContent='Encara tancada…';shake()}};
+}
+function g10(){
+ const extra=['Dress code: gairebé res. Calçat: el més lleig que existeix.','Tres lletres. Acaba amb la primera lletra de l’abecedari.'];
+ const ok=['spa','balneari','jacuzzi','termes','caldea','massatge','circuit termal','sauna'];let fails=0;
+ const draw=()=>{stage.innerHTML=`<div class="box">${head('Última porta','Après-ski','Ulleres entelades, aigua a 38 graus, un albornoz a la taquilla. Després de tanta pista…')}
+  ${extra.slice(0,fails).map(t=>`<p class="note">${t}</p>`).join('')}<p class="q">On acabem el dia?</p>
+  <form class="row" id="f" autocomplete="off"><label for="a" style="position:absolute;left:-9999px">Resposta</label><input class="inp" id="a" placeholder="Escriu-ho" autocapitalize="none"><button class="btn">Ok</button></form></div>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const g=norm(document.getElementById('a').value);if(!g)return;
+   if(ok.some(o=>g===o||g.split(' ').includes(o))){next();return}
+   msg.textContent=fails<extra.length?'No… té una altra pista.':'Gairebé… torna-hi.';fails=Math.min(fails+1,extra.length);draw();shake()}};
+ draw();
+}
+function end(){
+ stage.innerHTML=`<div class="box end"><div class="gate">Base · pista acabada</div><h1>Per molts anys</h1>
+ <p class="story">Un any més. I un any ple: unes quantes fronteres, molt de sushi, molta neu, alguna festa major de més i una paraula que només entenem nosaltres. Oscil·lobatent.</p>
+ </div>
+ <div style="background:#10243A;color:#fff;border-radius:22px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;gap:12px;animation:in .6s ease .2s both">
+  <div style="font-size:12px;font-weight:600;letter-spacing:.3em;color:#F2B48C">EL TEU REGAL</div>
+  <div style="font-family:Fraunces,serif;font-weight:700;font-size:40px;line-height:1">Tarda de spa</div>
+  <div style="font-family:Caveat,cursive;font-size:25px;color:#F2B48C">El protagonista d\u2019avui està en mode spa.</div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);padding:12px 0">
+   <div><div style="font-size:11px;opacity:.7;letter-spacing:.1em">QUAN</div><div style="font-weight:600">Dissabte 12</div></div>
+   <div><div style="font-size:11px;opacity:.7;letter-spacing:.1em">ON</div><div style="font-weight:600">Spa de l\u2019hotel</div></div>
+   <div><div style="font-size:11px;opacity:.7;letter-spacing:.1em">HORA</div><div style="font-weight:600">18h</div></div>
+  </div>
+  <div style="font-size:14px;opacity:.9">Inclou: aigua calenteta, zero presses i la teva persona preferida.</div>
+  <div style="font-family:Caveat,cursive;font-size:28px">T\u2019estimo <span style="color:#D8443A">♥</span></div>
+  <div style="font-size:12px;font-weight:600;letter-spacing:.3em;color:#F2B48C;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)">NO MOLESTEU</div>
+ </div>`;
+}
+const flow=[boot,intro,g1,g2,g3,g4,gBel,gSong,g5,gWeb,g6,gSushi,g7,g8,g9,g10,end];
+const pathEl=document.querySelector('.slope path'),sk=document.getElementById('sk');
+function render(){
+ const t=i/(flow.length-1),L=pathEl.getTotalLength(),pt=pathEl.getPointAtLength(Math.max(4,t*L-4));
+ sk.setAttribute('cx',pt.x);sk.setAttribute('cy',pt.y);
+ document.getElementById('alt').textContent=Math.round(2640-t*1140).toLocaleString('ca-ES')+' m';
+ document.getElementById('lbl').textContent=i<=1?'Cim':i===flow.length-1?'Base':`Porta ${i-1} de ${flow.length-3}`;
+ document.onkeydown=null;flow[i]();
+}
+render();
+}
+</script>
+</body>
+</html>
